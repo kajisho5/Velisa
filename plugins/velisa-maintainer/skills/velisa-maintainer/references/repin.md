@@ -41,6 +41,6 @@ With `REPIN_TOKEN` (a token that may push and open pull requests) the push start
 2. Find the run: `gh api 'repos/kajisho5/video-production-agent/actions/workflows/repin.yml/runs?event=workflow_dispatch&per_page=1' -q '.workflow_runs[0] | {id, status, conclusion, html_url}'`, and wait until `status` is `completed`.
 3. The pull request: `gh api 'repos/kajisho5/video-production-agent/pulls?head=kajisho5:bot/repin&state=open' -q '.[0] | {number, title, draft, labels: [.labels[].name], html_url}'`. No result after a successful run: nothing new was released, or the branch had someone else's commits (see the run's summary).
 4. CI: the `tests` and `repin review` runs dispatched on `bot/repin` (step 2's query with `workflow_dispatch` on those workflows, or the check runs on the branch's head).
-5. Merge an `auto` / `widen` re-pin when its tests are green (`gh api -X PUT repos/kajisho5/video-production-agent/pulls/N/merge -f merge_method=squash -f sha=<head>`). A draft cannot be merged; a `review` re-pin waits for the owner to mark it ready (a session cannot, see session-limits.md).
+5. Merge an `auto` / `widen` re-pin when its tests are green (`gh api -X PUT repos/kajisho5/video-production-agent/pulls/N/merge -f merge_method=squash -f sha=<head>`). A draft cannot be merged; a `review` re-pin waits for the owner to mark it ready (a session could, but must not: see session-limits.md).
 
 Do not hand-edit pins on another branch while a `bot/repin` pull request is open; push the fix to `bot/repin` instead, or let the next run rebuild it.
