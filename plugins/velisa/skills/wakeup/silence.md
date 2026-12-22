@@ -80,4 +80,4 @@ the report when the cut ran without one.
 | Asked for | Status |
 |---|---|
 | A preview player or a waveform with the cuts marked | Not provided. The list, the saved ranges and short clips around the cuts are the preview |
-| Cuts that follow the meaning of what is said | Not provided. With a transcript the cut knows sentence ends from punctuation; it does not judge content. Removing retakes or a topic is an editorial decision: [transcript.md](transcript.md) |
+| Cuts that follow the meaning of what is said | Not in a silence pass: with a transcript it knows sentence ends from punctuation and does not judge content. Retakes, and passages off the topic, are proposed for the person to approve: [transcript.md](transcript.md) |
